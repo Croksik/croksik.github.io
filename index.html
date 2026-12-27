@@ -867,6 +867,17 @@ html[data-style="tech"] .quiz-term-card { background: linear-gradient(135deg, va
 .quiz-option .option-letter { margin-top: 1px; }
 .quiz-option .option-text { color: var(--text-soft); font-weight: 600; }
 .quiz-option.correct .option-text, .quiz-option.wrong .option-text { color: var(--text); font-weight: 700; }
+.quiz-option .option-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex: 1; min-width: 0; }
+.option-term { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; max-width: 100%; padding: 2px 8px; border: 1.5px solid var(--border); border-radius: 7px; background: var(--surface-2); color: var(--text); font-family: var(--font-head); font-size: 12.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; text-align: left; overflow-wrap: anywhere; animation: rise .18s ease both; }
+.option-term::before { content: "→"; flex: none; color: var(--muted); font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1; }
+.option-term .pos { margin-left: 0; color: inherit; font-family: var(--font-body); font-size: 11px; font-weight: 700; opacity: .7; }
+.option-term .pos::before { content: ""; }
+.quiz-option.correct .option-term { background: var(--primary); border-color: var(--primary-dark); color: var(--on-primary); }
+.quiz-option.correct .option-term::before, .quiz-option.correct .option-term .pos { color: var(--on-primary); opacity: .78; }
+.quiz-option.wrong .option-term { background: var(--surface); border-color: var(--red); color: var(--text); }
+.quiz-option.wrong .option-term::before { color: var(--bad-ink); }
+.option.quiz-option.dimmed { opacity: .62; }
+.option.quiz-option.dimmed .option-term { background: transparent; border-style: dashed; border-color: var(--border-strong); color: var(--text-soft); }
 .quiz-feedback-slot .feedback { margin-top: 0; margin-bottom: 13px; }
 .quiz-feedback-slot .question-actions { margin-top: 0; }
 .quiz-feedback-slot .feedback + .question-actions { margin-top: -2px; margin-bottom: 16px; }
@@ -1495,6 +1506,43 @@ html[data-style="tech"] .exam-ticket { border-width: 1px; border-radius: var(--r
 .how-item { display: flex; align-items: flex-start; gap: 10px; color: var(--text-soft); font-size: 13.5px; line-height: 1.52; }
 .how-item .num-dot { width: 26px; height: 26px; border-radius: 8px; font-size: 12px; }
 .how-item b { color: var(--text); }
+
+/* ---------- EXAM VARIANTS ---------- */
+.variants-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; margin: 4px 0 12px; }
+.variants-head > div { min-width: 0; flex: 1 1 420px; }
+.variants-head h2 { margin: 6px 0 0; font-family: var(--font-head); font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 900; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.variants-head > p { margin: 0; max-width: 470px; flex: 1 1 280px; color: var(--muted); font-size: 13.5px; line-height: 1.52; }
+.variant-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 17px; }
+.variant-card { position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 13px 14px 12px; text-align: left; background: var(--surface); border: var(--card-border-width) solid var(--border); border-bottom-width: var(--card-bottom); border-radius: 17px; color: var(--text); font-family: var(--font-body); cursor: pointer; box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; }
+.variant-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 4px 0 var(--primary-soft); }
+.variant-card:active { transform: translateY(0); }
+html[data-style="tech"] .variant-card { border-radius: var(--radius-btn); }
+.variant-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.variant-num { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 8px; background: var(--primary-soft); color: var(--primary-ink); font-family: var(--font-head); font-size: 11px; font-weight: 900; letter-spacing: .03em; line-height: 1.3; }
+.variant-status { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); border: 1.5px solid var(--border); color: var(--muted); }
+.variant-status .ico { width: 13px; height: 13px; }
+.variant-card.attempted .variant-status { background: var(--primary-soft); border-color: transparent; color: var(--primary-ink); }
+.variant-card.attempted .variant-status .ico { width: 14px; height: 14px; stroke-width: 3; }
+.variant-title { display: block; font-family: var(--font-head); font-size: 18px; font-weight: 900; line-height: 1.15; letter-spacing: -.02em; }
+.variant-sub { display: block; color: var(--muted); font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+.variant-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 3px; padding-top: 8px; border-top: 1.5px dashed var(--border); color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1.35; }
+.variant-meta b { color: var(--text); font-family: var(--font-head); font-size: 13.5px; font-weight: 900; white-space: nowrap; }
+.variant-cta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 1px; color: var(--primary-ink); font-family: var(--font-head); font-size: 11.5px; font-weight: 900; line-height: 1.35; }
+.variant-cta .ico { width: 15px; height: 15px; flex: none; transition: transform .12s ease; }
+.variant-card:hover .variant-cta .ico { transform: translateX(3px); }
+.history-variant { color: var(--text); font-weight: 800; }
+@media (max-width: 1100px) {
+  .variant-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .variant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .variants-head { margin-top: 0; align-items: flex-start; }
+  .variants-head > div, .variants-head > p { flex-basis: 100%; }
+  .variants-head > p { font-size: 13px; }
+}
+@media (max-width: 370px) {
+  .variant-grid { grid-template-columns: 1fr; }
+}
 
 /* ---------- EXAM RUNNING ---------- */
 .exam-running { max-width: 1080px; margin: 0 auto; }
@@ -2960,6 +3008,164 @@ const QUESTIONS = {
 
 
 /* ============================================================
+   EXAM VARIANTS: 20 вариантов × (5 определений + 5 новых вопросов)
+   - определения: все 100 терминов глоссария ровно по одному разу;
+   - грамматика: 100 новых вопросов, не входящих в обычную практику;
+   - в каждом варианте 5 вопросов из 5 разных тем.
+   ============================================================ */
+
+const EXAM_QUESTIONS = {
+  present: [
+    { prompt: "Every Friday our team ___ the backups to an external drive.", options: ["copies", "is copying", "has copied", "copy"], answer: 0, explanation: "Регулярное действие с маркером every Friday → Present Simple; our team (ед. ч.) → copies." },
+    { prompt: "Please be quiet: the manager ___ a video call with a client right now.", options: ["is having", "has", "has been having", "have"], answer: 0, explanation: "Right now — действие происходит в момент речи; have в значении «проводить» образует Continuous: is having." },
+    { prompt: "I ___ that this approach will save us a lot of time.", options: ["believe", "am believing", "have been believing", "believes"], answer: 0, explanation: "Believe — глагол состояния (мнение), поэтому используется в Present Simple: I believe." },
+    { prompt: "Don't unplug the drive! The system ___ a full backup at the moment.", options: ["is running", "runs", "has run", "ran"], answer: 0, explanation: "At the moment + призыв не выключать диск → действие прямо сейчас, Present Continuous: is running." },
+    { prompt: "Our new intern ___ the documentation yet, so please show him how we do it.", options: ["hasn't finished", "didn't finish", "isn't finishing", "doesn't finish"], answer: 0, explanation: "Yet и важный результат сейчас → Present Perfect: hasn't finished." },
+    { prompt: "The team ___ three security audits this quarter.", options: ["has completed", "has been completing", "completed", "completes"], answer: 0, explanation: "Результат и количество (three audits), период this quarter ещё не закончился → Present Perfect: has completed." },
+    { prompt: "How long ___ you ___ this project management tool?", options: ["have / been using", "are / using", "do / use", "did / use"], answer: 0, explanation: "How long + процесс, который длится до настоящего момента → Present Perfect Continuous: have you been using." },
+    { prompt: "She ___ as a QA engineer since 2022.", options: ["has been working", "works", "is working", "worked"], answer: 0, explanation: "Since 2022 — действие началось в прошлом и продолжается → Present Perfect Continuous: has been working." },
+    { prompt: "The server room ___ too warm — could someone check the air conditioning?", options: ["feels", "is feeling", "has felt", "feel"], answer: 0, explanation: "Feel в значении «казаться, восприниматься» — глагол состояния, поэтому Present Simple: feels." },
+    { prompt: "This software ___ to the cloud automatically whenever a file changes.", options: ["syncs", "is syncing", "has synced", "synced"], answer: 0, explanation: "Whenever + регулярно повторяющееся действие → Present Simple; software (ед. ч.) → syncs." },
+    { prompt: "We ___ this bug for hours, but we still don't know what causes it.", options: ["have been investigating", "have investigated", "investigate", "are investigating"], answer: 0, explanation: "For hours + процесс продолжается, результата пока нет → Present Perfect Continuous: have been investigating." },
+    { prompt: "The client ___ already ___ the new design, so we can start development.", options: ["has / approved", "have / approved", "did / approve", "is / approving"], answer: 0, explanation: "Already + результат к настоящему → Present Perfect; the client (ед. ч.) → has approved." },
+    { prompt: "The system ___ the logs at the moment, so the dashboard may be slow.", options: ["is indexing", "indexes", "has indexed", "indexed"], answer: 0, explanation: "At the moment → действие происходит сейчас, Present Continuous: is indexing." },
+    { prompt: "Our department usually ___ new tools before rolling them out to everyone.", options: ["tests", "is testing", "has tested", "test"], answer: 0, explanation: "Usually — привычное действие → Present Simple; our department (ед. ч.) → tests." },
+    { prompt: "They ___ five new features in the latest release.", options: ["have added", "have been adding", "add", "were adding"], answer: 0, explanation: "Важен результат и количество (five new features) → Present Perfect: have added." },
+    { prompt: "I ___ this error message three times today.", options: ["have seen", "saw", "have been seeing", "see"], answer: 0, explanation: "Today ещё не закончилось, важен результат к настоящему моменту → Present Perfect: have seen." },
+    { prompt: "The developers ___ the new module at the moment, so the test environment is unavailable.", options: ["are testing", "test", "have tested", "tested"], answer: 0, explanation: "At the moment → действие в процессе сейчас, Present Continuous: are testing." }
+  ],
+  past: [
+    { prompt: "While the technician ___ the cables, the power suddenly went out.", options: ["was reconnecting", "reconnected", "has reconnected", "used to reconnect"], answer: 0, explanation: "Длительное действие в прошлом (was reconnecting) было прервано коротким событием (went out) → Past Continuous." },
+    { prompt: "The team ___ the new API when the client changed all the requirements.", options: ["was testing", "tested", "has tested", "tests"], answer: 0, explanation: "Действие в процессе (was testing) прервано событием (changed) → Past Continuous + Past Simple." },
+    { prompt: "We ___ three servers in just two hours last weekend.", options: ["configured", "were configuring", "have configured", "used to configure"], answer: 0, explanation: "Завершённое действие с результатом (in just two hours, last weekend) → Past Simple: configured." },
+    { prompt: "At 10 p.m. last night, the on-call engineer ___ the database migration.", options: ["was monitoring", "monitored", "has monitored", "monitors"], answer: 0, explanation: "Конкретный момент в прошлом (at 10 p.m. last night) → Past Continuous: was monitoring." },
+    { prompt: "The company ___ its first cloud product in 2018.", options: ["launched", "has launched", "was launching", "launches"], answer: 0, explanation: "In 2018 — завершённое действие с точным временем в прошлом → Past Simple: launched." },
+    { prompt: "Before the company moved to the cloud, we ___ all our servers in the office.", options: ["used to keep", "use to keep", "used to keeping", "were used to keep"], answer: 0, explanation: "Состояние/ситуация в прошлом → used to + V1: used to keep." },
+    { prompt: "Whenever the system slowed down, the administrator ___ the cache first.", options: ["would clear", "would clearing", "was used to clear", "used to clearing"], answer: 0, explanation: "Повторяющееся действие в прошлом → would + V1: would clear." },
+    { prompt: "After a week in the new office, I ___ the noisy open space.", options: ["got used to", "used to", "would", "use to"], answer: 0, explanation: "Привыкание к чему-либо → get used to + существительное: got used to the noisy open space." },
+    { prompt: "Our support staff ___ to working with tight deadlines.", options: ["is used", "used", "use", "would"], answer: 0, explanation: "Быть привычным к чему-либо → be used to + V-ing: is used to working." },
+    { prompt: "___ you ___ have a landline at home when you were a child?", options: ["Did / use to", "Did / used to", "Were / use to", "Do / used to"], answer: 0, explanation: "Вопрос о прошлой привычке: Did you use to + V1? После did — use to без -d." },
+    { prompt: "My first computer ___ only 4 GB of RAM, but I thought it was powerful.", options: ["had", "was having", "has had", "used to having"], answer: 0, explanation: "Have в значении «иметь» — глагол состояния; в прошлом используем Past Simple: had." },
+    { prompt: "While I ___ the presentation slides, my colleague ___ the demo script.", options: ["was preparing / was writing", "prepared / wrote", "was preparing / wrote", "prepared / was writing"], answer: 0, explanation: "While + два параллельных процесса в прошлом → оба глагола в Past Continuous." },
+    { prompt: "The developers ___ the bug during the final test and fixed it immediately.", options: ["found", "were finding", "have found", "use to find"], answer: 0, explanation: "Последовательность завершённых действий в прошлом → Past Simple: found … fixed." },
+    { prompt: "She ___ the code review when her manager asked her to join an urgent call.", options: ["was finishing", "finished", "has finished", "would finish"], answer: 0, explanation: "Длительное действие (was finishing) прервано коротким (asked) → Past Continuous." },
+    { prompt: "The backup ___ because the external drive was already full.", options: ["didn't complete", "wasn't completing", "hasn't completed", "doesn't complete"], answer: 0, explanation: "Завершённый факт в прошлом (диск был уже полон) → Past Simple: didn't complete." },
+    { prompt: "In the past, the company ___ only two developers on the support team.", options: ["used to have", "used to having", "was used to have", "would have"], answer: 0, explanation: "Состояние в прошлом (have = иметь) → used to have; would для состояний не используется." },
+    { prompt: "New employees usually need some time to ___ our internal tools.", options: ["get used to", "used to", "use to", "would"], answer: 0, explanation: "Привыкать к чему-либо → get used to + существительное: get used to our internal tools." }
+  ],
+  future: [
+    { prompt: "Don't worry about the report — I ___ it before Friday.", options: ["will finish", "am finishing", "finish", "finished"], answer: 0, explanation: "Обещание и решение в момент речи → will + V1: will finish." },
+    { prompt: "Look at that queue! We ___ wait for at least an hour.", options: ["are going to", "will", "are waiting", "wait"], answer: 0, explanation: "Прогноз на основе очевидного признака сейчас (Look at that queue!) → be going to." },
+    { prompt: "According to the official schedule, the system maintenance window ___ at 2 a.m. on Sunday.", options: ["begins", "is beginning", "will begins", "began"], answer: 0, explanation: "Официальное расписание → Present Simple: begins." },
+    { prompt: "I ___ the dentist at 5 p.m. today, so I'll join the stand-up later.", options: ["am seeing", "see", "will see", "saw"], answer: 0, explanation: "Договорённость на конкретное время (at 5 p.m. today) → Present Continuous: am seeing." },
+    { prompt: "I think our team ___ the deadline easily.", options: ["will meet", "meets", "is meeting", "met"], answer: 0, explanation: "Прогноз-мнение с I think → will + V1: will meet." },
+    { prompt: "The manager just asked who can update the wiki. — I ___ it; I have ten minutes.", options: ["will do", "do", "did", "am doing"], answer: 0, explanation: "Спонтанное решение в ответ на просьбу → will: I will do it." },
+    { prompt: "As soon as the tests ___, we will deploy the build.", options: ["finish", "will finish", "are going to finish", "finished"], answer: 0, explanation: "После союза времени as soon as будущее не используется → Present Simple: finish." },
+    { prompt: "We won't start the meeting until the CTO ___.", options: ["arrives", "will arrive", "is going to arrive", "arrived"], answer: 0, explanation: "После until ставим Present Simple вместо будущего: arrives." },
+    { prompt: "Before you ___ the server, make sure you have a recent backup.", options: ["restart", "will restart", "are going to restart", "restarted"], answer: 0, explanation: "В придаточном времени с before — Present Simple: restart." },
+    { prompt: "After the update ___ installed, you will need to reboot your computer.", options: ["is", "will be", "will have been", "was"], answer: 0, explanation: "После after — настоящее время; пассив Present Simple: is installed." },
+    { prompt: "Please don't interrupt me while I ___ the configuration file.", options: ["am editing", "will edit", "will be editing", "am going to edit"], answer: 0, explanation: "После while о будущем → Present Continuous: am editing." },
+    { prompt: "Once the contract ___ by both sides, we can start the project.", options: ["is signed", "will be signed", "will have been signed", "was signed"], answer: 0, explanation: "После once — Present Simple; пассив: is signed." },
+    { prompt: "I'm sure she ___ the test — she has studied all week.", options: ["will pass", "passes", "is passing", "passed"], answer: 0, explanation: "Уверенный прогноз с I'm sure → will + V1: will pass." },
+    { prompt: "The battery is almost empty; the laptop ___ shut down any minute.", options: ["is going to", "will", "is", "would"], answer: 0, explanation: "Прогноз по очевидному признаку (батарея почти пуста) → be going to." },
+    { prompt: "We ___ dinner with the investors on Friday — everything is booked.", options: ["are having", "have", "had", "will having"], answer: 0, explanation: "Договорённость на будущее (Friday, everything is booked) → Present Continuous: are having." },
+    { prompt: "When you ___ the setup wizard, choose the custom installation option.", options: ["open", "will open", "are going to open", "opened"], answer: 0, explanation: "В придаточном времени с when — Present Simple: open." },
+    { prompt: "Let me know when you ___ the final version — I want to review it before release.", options: ["finish", "will finish", "are going to finish", "finished"], answer: 0, explanation: "После when о будущем → Present Simple: finish." }
+  ],
+  prepositions: [
+    { prompt: "The update will be ready ___ an hour.", options: ["in", "on", "at", "for"], answer: 0, explanation: "In an hour = через час, устойчивое выражение с in." },
+    { prompt: "Our team usually has a stand-up meeting ___ 9:30 ___ the morning.", options: ["at / in", "in / on", "on / at", "at / on"], answer: 0, explanation: "Точное время на часах → at 9:30; часть дня → in the morning." },
+    { prompt: "The conference will take place ___ Berlin ___ May.", options: ["in / in", "at / on", "on / in", "in / on"], answer: 0, explanation: "Город → in Berlin; месяц → in May." },
+    { prompt: "We need to submit the report ___ Friday.", options: ["on", "in", "at", "to"], answer: 0, explanation: "День недели → on Friday." },
+    { prompt: "The workshop is scheduled ___ Thursday ___ 2 p.m.", options: ["on / at", "in / on", "at / in", "on / in"], answer: 0, explanation: "День недели → on Thursday; время на часах → at 2 p.m." },
+    { prompt: "The changelog is ___ the last page of the manual.", options: ["on", "in", "at", "by"], answer: 0, explanation: "Страница → on the last page." },
+    { prompt: "Our office is ___ the fifth floor ___ a modern building.", options: ["on / in", "in / on", "at / in", "on / at"], answer: 0, explanation: "Этаж → on the fifth floor; внутри здания → in a modern building." },
+    { prompt: "The webinar starts ___ 6 p.m. ___ Wednesday.", options: ["at / on", "on / at", "in / on", "at / in"], answer: 0, explanation: "Время на часах → at 6 p.m.; день недели → on Wednesday." },
+    { prompt: "My first programming course began ___ September 2021.", options: ["in", "on", "at", "by"], answer: 0, explanation: "Месяц и год → in September 2021." },
+    { prompt: "The office will be closed ___ New Year's Day, but support is available ___ night.", options: ["on / at", "at / on", "in / at", "on / in"], answer: 0, explanation: "Конкретный день → on New Year's Day; устойчивое выражение at night." },
+    { prompt: "Our headquarters is located ___ 45 Baker Street.", options: ["at", "in", "on", "by"], answer: 0, explanation: "Адрес → at 45 Baker Street." },
+    { prompt: "The power button is ___ the right side of the monitor.", options: ["on", "in", "at", "by"], answer: 0, explanation: "Положение на поверхности/стороне → on the right side." },
+    { prompt: "I usually check my emails ___ the morning, but ___ Sundays I sleep late.", options: ["in / on", "on / in", "at / on", "in / at"], answer: 0, explanation: "Часть дня → in the morning; день недели → on Sundays." },
+    { prompt: "The spare cables are ___ the drawer next to the printer.", options: ["in", "on", "at", "by"], answer: 0, explanation: "Внутри объекта → in the drawer." },
+    { prompt: "The maintenance is scheduled ___ noon.", options: ["at", "in", "on", "by"], answer: 0, explanation: "Точное время → at noon." },
+    { prompt: "The courier is waiting ___ the main entrance.", options: ["at", "in", "on", "to"], answer: 0, explanation: "Точное место/точка → at the main entrance." },
+    { prompt: "The system will restart ___ 30 seconds.", options: ["in", "on", "at", "for"], answer: 0, explanation: "In 30 seconds = через 30 секунд." }
+  ],
+  quantifiers: [
+    { prompt: "How ___ storage do we need for the new video project?", options: ["much", "many", "few", "a few"], answer: 0, explanation: "Storage — неисчисляемое, вопрос → much." },
+    { prompt: "How ___ developers are working on this sprint?", options: ["many", "much", "little", "a little"], answer: 0, explanation: "Developers — исчисляемое мн. ч., вопрос → many." },
+    { prompt: "We don't have ___ time before the client demo.", options: ["much", "many", "few", "a few"], answer: 0, explanation: "Time — неисчисляемое, отрицание → much." },
+    { prompt: "There are ___ reasons to switch to a password manager.", options: ["many", "much", "little", "a little"], answer: 0, explanation: "Reasons — исчисляемое мн. ч., утверждение → many." },
+    { prompt: "Only ___ people came to the online meetup, but it was still useful.", options: ["a few", "a little", "much", "little"], answer: 0, explanation: "People — исчисляемое мн. ч.; «немного, но есть» → a few." },
+    { prompt: "I have ___ experience with cloud platforms, so I can help you set it up.", options: ["a little", "a few", "many", "few"], answer: 0, explanation: "Experience — неисчисляемое; «немного, но есть» → a little." },
+    { prompt: "The project has ___ budget left, so we can't hire another contractor.", options: ["little", "a little", "few", "many"], answer: 0, explanation: "Budget — неисчисляемое; «мало, недостаточно» → little." },
+    { prompt: "Very ___ employees read the security policy before signing it.", options: ["few", "a few", "little", "a little"], answer: 0, explanation: "Employees — исчисляемое мн. ч.; very few = очень мало, почти никто." },
+    { prompt: "There is very ___ information about the incident in the public report.", options: ["little", "a little", "few", "many"], answer: 0, explanation: "Information — неисчисляемое; very little = очень мало." },
+    { prompt: "We bought ___ new monitors for the test lab last month.", options: ["a lot of", "much", "a little", "little"], answer: 0, explanation: "Monitors — исчисляемое мн. ч., утверждение → a lot of." },
+    { prompt: "The team spent ___ hours fixing the deployment pipeline.", options: ["a lot of", "much", "a little", "little"], answer: 0, explanation: "Hours — исчисляемое мн. ч., утверждение → a lot of." },
+    { prompt: "___ of the code was written before the requirements changed.", options: ["Much", "Many", "Few", "A few"], answer: 0, explanation: "Code — неисчисляемое → Much of the code; was written согласуется с ед. ч." },
+    { prompt: "She has very ___ patience with slow Wi-Fi — she complains every time it lags.", options: ["little", "a little", "few", "a few"], answer: 0, explanation: "Patience — неисчисляемое; very little = очень мало." },
+    { prompt: "Could you give me ___ more details about the outage?", options: ["a few", "a little", "much", "little"], answer: 0, explanation: "Details — исчисляемое мн. ч.; «несколько» → a few." },
+    { prompt: "___ seats are still available for the morning session, so register soon.", options: ["A few", "A little", "Much", "Little"], answer: 0, explanation: "Seats — исчисляемое мн. ч.; «несколько, но есть» → A few." },
+    { prompt: "We've got ___ time before the maintenance window closes — about ten minutes.", options: ["a little", "a few", "many", "few"], answer: 0, explanation: "Time — неисчисляемое; «немного, но есть» → a little." }
+  ],
+  "some-any-no": [
+    { prompt: "I checked the logs, but I couldn't find ___ unusual.", options: ["anything", "something", "nothing", "anywhere"], answer: 0, explanation: "Отрицание couldn't → any-слова: anything." },
+    { prompt: "Would you like ___ coffee before we start the meeting?", options: ["some", "any", "no", "anything"], answer: 0, explanation: "Предложение угощения, ожидаем ответ «да» → some." },
+    { prompt: "I don't think there is ___ reason to delay the release.", options: ["any", "some", "no", "something"], answer: 0, explanation: "После отрицания don't think → any; no дало бы двойное отрицание." },
+    { prompt: "___ told the client about the delay, so they were surprised.", options: ["Nobody", "Anybody", "Somebody", "Nothing"], answer: 0, explanation: "«Никто не сообщил» → Nobody + утвердительный глагол told." },
+    { prompt: "You can install the app on ___ device with enough free space.", options: ["any", "some", "no", "none"], answer: 0, explanation: "«На любом устройстве» → any в значении «любой»." },
+    { prompt: "We wanted to book a meeting room, but ___ of the rooms were free.", options: ["none", "no one", "nothing", "any"], answer: 0, explanation: "None of the rooms = ни одна из комнат; no one — только о людях." },
+    { prompt: "The new printer is easy to use: ___ can connect to it in a few seconds.", options: ["Anyone", "Someone", "No one", "Nobody"], answer: 0, explanation: "«Любой может подключиться» → Anyone в значении «любой»." },
+    { prompt: "There's ___ wrong with the keyboard — some keys don't respond.", options: ["something", "anything", "nothing", "somewhere"], answer: 0, explanation: "Утвердительное предложение, «что-то не так» → something." },
+    { prompt: "I've looked everywhere, but the missing cable is ___ to be found.", options: ["nowhere", "anywhere", "somewhere", "nothing"], answer: 0, explanation: "«Нигде не найтись» → nowhere + утвердительная форма to be found." },
+    { prompt: "I didn't speak to ___ from the support team.", options: ["anyone", "someone", "no one", "nobody"], answer: 0, explanation: "Отрицание didn't → anyone; no one / nobody потребовали бы утвердительного глагола." },
+    { prompt: "There are ___ cookies left — help yourself!", options: ["some", "any", "no", "none"], answer: 0, explanation: "Утверждение, «немного, несколько» → some." },
+    { prompt: "He left the office without saying ___ to anyone.", options: ["anything", "something", "nothing", "somebody"], answer: 0, explanation: "Without имеет отрицательный смысл → anything; nothing дало бы двойное отрицание." },
+    { prompt: "Could I have ___ water, please?", options: ["some", "any", "no", "none"], answer: 0, explanation: "Вежливая просьба, ожидаем положительный ответ → some." },
+    { prompt: "We have ___ time left, so we'd better hurry.", options: ["no", "any", "some", "not"], answer: 0, explanation: "No + существительное = «нисколько, нет»; отрицание без not." },
+    { prompt: "___ of the new employees knows how to use this tool, so we need a training session.", options: ["None", "No one", "Nothing", "Any"], answer: 0, explanation: "None of + существительное = «ни один из»; no one of не употребляется." },
+    { prompt: "We can meet ___ you like — I'm free all afternoon.", options: ["anywhere", "somewhere", "nowhere", "anything"], answer: 0, explanation: "«В любом месте» → anywhere в значении «любое место»." }
+  ]
+};
+
+/* Какие темы пропускаются в вариантах: так в каждом билете 5 разных тем,
+   а общее число вопросов по темам совпадает с 20 вариантами. */
+const EXAM_OMIT_SEQUENCE = [
+  "present", "past", "future", "prepositions", "quantifiers", "some-any-no",
+  "present", "past", "future", "prepositions", "quantifiers", "some-any-no",
+  "present", "past", "future", "prepositions", "quantifiers", "some-any-no",
+  "quantifiers", "some-any-no"
+];
+
+const EXAM_QUESTION_BY_ID = {};
+TOPICS.forEach((topic) => {
+  (EXAM_QUESTIONS[topic.id] || []).forEach((q, i) => {
+    const id = `exam-${topic.id}-${i + 1}`;
+    EXAM_QUESTION_BY_ID[id] = { ...q, id, topicId: topic.id };
+  });
+});
+
+const EXAM_VARIANTS = (() => {
+  const queues = {};
+  TOPICS.forEach((t) => { queues[t.id] = (EXAM_QUESTIONS[t.id] || []).map((_, i) => `exam-${t.id}-${i + 1}`); });
+  const variants = [];
+  for (let v = 0; v < 20; v++) {
+    const omitted = EXAM_OMIT_SEQUENCE[v];
+    const questionIds = [];
+    TOPICS.forEach((t) => {
+      if (t.id === omitted) return;
+      const qid = queues[t.id].shift();
+      if (qid) questionIds.push(qid);
+    });
+    const termIds = [v, v + 20, v + 40, v + 60, v + 80].map((idx) => GLOSSARY[idx].id);
+    variants.push({ id: v + 1, title: `Вариант ${v + 1}`, termIds, questionIds });
+  }
+  return variants;
+})();
+
+
+/* ============================================================
    EngOwl — IT English trainer
    Vanilla JS single-page app (no dependencies)
    ============================================================ */
@@ -2968,7 +3174,7 @@ const STORAGE_KEY = "engowl_it_english_v1";
 const EXAM_SECONDS = 15 * 60;
 const EXAM_POINTS_PER_TASK = 2;
 const GRAMMAR_PER_TOPIC = 12;
-const MAX_EXAM_HISTORY = 20;
+const MAX_EXAM_HISTORY = 200;
 
 /* ---------- ICONS ---------- */
 const ICONS = {
@@ -3209,12 +3415,35 @@ function mixedGrammarStats() {
   });
   return { total: ALL_GRAMMAR_QUESTIONS.length, seen, attempts, correct, wrong, accuracy: attempts ? Math.round((correct / attempts) * 100) : 0 };
 }
+function examVariantStats(variantId) {
+  const id = Number(variantId);
+  const rows = (state.exams.history || []).filter((h) => Number(h.variant) === id);
+  if (!rows.length) return { attempts: 0, best: null, last: null };
+  return {
+    attempts: rows.length,
+    best: Math.max(...rows.map((h) => Number(h.score) || 0)),
+    last: rows[0]
+  };
+}
 function examStats() {
   const history = state.exams.history || [];
   const attempts = history.length;
   const best = attempts ? Math.max(...history.map((h) => Number(h.score) || 0)) : null;
   const last = attempts ? history[0] : null;
-  return { history, attempts, best, last, errors: state.exams.errors || 0 };
+  const validIds = new Set(EXAM_VARIANTS.map((v) => v.id));
+  const variantsDone = new Set(history.map((h) => Number(h.variant)).filter((id) => validIds.has(id))).size;
+  return { history, attempts, best, last, variantsDone, errors: state.exams.errors || 0 };
+}
+function pickRandomVariantId() {
+  const history = state.exams.history || [];
+  const counts = new Map(EXAM_VARIANTS.map((v) => [v.id, 0]));
+  history.forEach((h) => {
+    const id = Number(h.variant);
+    if (counts.has(id)) counts.set(id, counts.get(id) + 1);
+  });
+  const min = Math.min(...counts.values());
+  const pool = EXAM_VARIANTS.filter((v) => counts.get(v.id) === min);
+  return shuffle(pool)[0]?.id || 1;
 }
 function markTheorySeen(topicId) {
   if (!getTopic(topicId)) return;
@@ -3415,6 +3644,10 @@ async function navigate(path, opts = {}) {
     examSession = null;
   }
   if (location.hash === target) {
+    if (path === "/exam" && examSession && !examSession.running && examSession.result) {
+      examSession = null;
+      renderView();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
@@ -3720,7 +3953,7 @@ function nextGlossaryQuestion(s) {
   s.prevId = id;
   const term = getGlossaryById(id);
   const distractors = shuffle(GLOSSARY.filter((g) => g.id !== id)).slice(0, 4);
-  const options = shuffle([term, ...distractors]).map((g) => ({ id: g.id, def: g.def }));
+  const options = shuffle([term, ...distractors]).map((g) => ({ id: g.id, def: g.def, term: g.term, pos: g.pos }));
   s.current = { term, options };
   s.answered = false;
   s.chosenIndex = null;
@@ -3764,7 +3997,7 @@ function renderGlossaryPlay() {
       <p class="quiz-term-sub">Какое из пяти определений подходит к этому термину?</p>
     </div>
     <div class="options quiz-options" id="glossary-options" role="group" aria-labelledby="glossary-term-label">
-      ${s.current.options.map((o, i) => `<button type="button" class="option quiz-option" data-gl-opt="${i}" aria-pressed="false"><span class="option-letter">${i + 1}</span><span class="option-text">${esc(o.def)}</span></button>`).join("")}
+      ${s.current.options.map((o, i) => `<button type="button" class="option quiz-option" data-gl-opt="${i}" aria-pressed="false"><span class="option-letter">${i + 1}</span><span class="option-body"><span class="option-text">${esc(o.def)}</span></span></button>`).join("")}
     </div>
     <div class="quiz-feedback-slot" id="glossary-feedback-slot"></div>
     <div class="play-footer"><a class="btn btn-ghost" href="${backHref}">${icon("arrow-left")} Завершить тренировку</a></div>
@@ -3793,13 +4026,25 @@ function answerGlossaryOption(index) {
   saveState();
 
   $$(".quiz-option").forEach((btn, i) => {
-    const optId = s.current.options[i]?.id;
+    const opt = s.current.options[i];
+    const optId = opt?.id;
     btn.disabled = true;
     btn.classList.remove("selected");
     btn.classList.add("dimmed");
     btn.setAttribute("aria-pressed", i === index ? "true" : "false");
     if (optId === term.id) { btn.classList.remove("dimmed"); btn.classList.add("correct"); }
     if (i === index && !correct) { btn.classList.remove("dimmed"); btn.classList.add("wrong"); }
+    // После ответа показываем рядом с каждым определением слово, которое оно означает.
+    const body = $(".option-body", btn);
+    if (body && opt) {
+      const old = $(".option-term", body);
+      if (old) old.remove();
+      const termEl = document.createElement("span");
+      termEl.className = "option-term";
+      termEl.title = "Термин, который означает это определение";
+      termEl.innerHTML = `${esc(opt.term)}${opt.pos ? ` <span class="pos">${esc(opt.pos)}</span>` : ""}`;
+      body.appendChild(termEl);
+    }
   });
 
   const stats = glossaryStats(s.scope);
@@ -3817,7 +4062,7 @@ function answerGlossaryOption(index) {
   if (slot) {
     const feedback = correct
       ? `<div class="feedback correct" role="status"><div class="feedback-head"><span class="feedback-icon">${icon("check")}</span>Верно!</div><p><strong>${glossaryTermHTML(term)}</strong> — ${esc(term.def)}</p></div>`
-      : `<div class="feedback wrong" role="status"><div class="feedback-head"><span class="feedback-icon">${icon("x")}</span>Неверно</div><p><strong>Правильный ответ:</strong> ${esc(term.def)}</p></div>`;
+      : `<div class="feedback wrong" role="status"><div class="feedback-head"><span class="feedback-icon">${icon("x")}</span>Неверно</div><p><strong>Правильный ответ:</strong> ${glossaryTermHTML(term)} — ${esc(term.def)}</p></div>`;
     slot.innerHTML = `${feedback}<div class="question-actions"><span class="hint-key">Клавиша <span class="kbd">Enter</span> — следующий термин</span><span class="spacer"></span><button type="button" class="btn btn-primary btn-lg" data-action="glossary-next" id="glossary-next-btn">Следующий термин ${icon("arrow-right")}</button></div>`;
     const nextBtn = $("#glossary-next-btn");
     if (nextBtn) nextBtn.focus({ preventScroll: true });
@@ -4330,9 +4575,21 @@ function startExamTimer() {
 function stopExamTimer() {
   if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
 }
+function renderExamVariantCard(v) {
+  const vs = examVariantStats(v.id);
+  const attempted = vs.attempts > 0;
+  return `<button type="button" class="variant-card${attempted ? " attempted" : ""}" data-action="start-exam" data-variant="${v.id}" aria-label="Начать вариант ${v.id}">
+    <span class="variant-top"><span class="variant-num">Билет ${String(v.id).padStart(2, "0")}</span><span class="variant-status">${attempted ? icon("check") : icon("play")}</span></span>
+    <span class="variant-title">Вариант ${v.id}</span>
+    <span class="variant-sub">5 определений · 5 вопросов · 15 минут</span>
+    <span class="variant-meta"><span>${attempted ? `Попыток: ${vs.attempts}` : "Ещё не проходился"}</span><b>${attempted ? `${vs.best} / 20` : "—"}</b></span>
+    <span class="variant-cta">${attempted ? "Пройти ещё раз" : "Начать вариант"} ${icon("arrow-right")}</span>
+  </button>`;
+}
 function renderExamIntro() {
   const ex = examStats();
   const history = ex.history;
+  const totalVariants = EXAM_VARIANTS.length;
   return `
   <div class="page-head">
     <a class="back-link" href="#/home">${icon("arrow-left")} Обзор</a>
@@ -4340,23 +4597,27 @@ function renderExamIntro() {
       <div>
         <span class="eyebrow"><span class="eyebrow-dot"></span>Итоговый контроль</span>
         <h1>Экзамен</h1>
-        <p class="page-sub">Пробный лексико-грамматический билет в формате вашего зачёта: 20 баллов, 10 заданий и 15 минут. После завершения — полный разбор.</p>
+        <p class="page-sub">${totalVariants} экзаменационных вариантов в формате вашего зачёта: 20 баллов, 10 заданий и 15 минут. Задания между вариантами не повторяются, а после каждого — полный разбор.</p>
+      </div>
+      <div class="stat-pills">
+        <span class="stat-pill">${icon("layers")}Пройдено вариантов: <b>${ex.variantsDone}</b>&nbsp;из ${totalVariants}</span>
+        <span class="stat-pill">${icon("alert")}Ошибок: <b>${ex.errors}</b></span>
       </div>
     </div>
   </div>
 
   <section class="exam-hero">
     <div class="exam-hero-copy">
-      <span class="exam-badge">${icon("exam")} 20 баллов</span>
+      <span class="exam-badge">${icon("exam")} ${totalVariants} вариантов · 20 баллов</span>
       <h2>Лексико-грамматический билет</h2>
-      <p>Задание 1 — сопоставить 5 терминов с определениями. Задание 2 — выбрать правильный вариант в 5 вопросах. Каждое верное задание приносит 2 балла.</p>
+      <p>${totalVariants} неповторяющихся вариантов: в каждом — 5 своих определений из глоссария и 5 новых грамматических вопросов. Каждое верное задание приносит 2 балла.</p>
       <ul class="exam-facts">
-        <li>${icon("list")}<span><b>10 заданий</b><small>2 типа заданий</small></span></li>
+        <li>${icon("layers")}<span><b>${totalVariants} вариантов</b><small>без повторов заданий</small></span></li>
         <li>${icon("clock")}<span><b>15 минут</b><small>таймер с автосдачей</small></span></li>
         <li>${icon("target")}<span><b>2 балла</b><small>за каждый верный ответ</small></span></li>
         <li>${icon("info")}<span><b>Разбор</b><small>сразу после завершения</small></span></li>
       </ul>
-      <button type="button" class="btn btn-primary btn-lg" data-action="start-exam">${icon("play")} Начать экзамен</button>
+      <button type="button" class="btn btn-primary btn-lg" data-action="start-random-exam">${icon("refresh")} Пройти случайный вариант</button>
     </div>
     <div class="exam-hero-art" aria-hidden="true">
       <div class="exam-ticket">
@@ -4364,23 +4625,33 @@ function renderExamIntro() {
         <div class="ticket-title">Lexico-grammatical test</div>
         <div class="ticket-score"><strong>20</strong><span>баллов</span></div>
         <div class="ticket-rows"><i></i><i></i><i></i></div>
-        <div class="ticket-foot"><span>10 заданий</span><span>15:00</span></div>
+        <div class="ticket-foot"><span>${totalVariants} вариантов</span><span>15:00</span></div>
       </div>
     </div>
   </section>
 
   <section class="exam-stats-grid" aria-label="Статистика экзаменов">
     <div class="mini-stat accent-green"><span class="mini-stat-icon">${icon("trophy")}</span><div><strong>${ex.best == null ? "—" : `${ex.best} / 20`}</strong><span>лучший результат</span></div></div>
-    <div class="mini-stat accent-blue"><span class="mini-stat-icon">${icon("target")}</span><div><strong>${ex.last ? `${ex.last.score} / 20` : "—"}</strong><span>последняя попытка</span></div></div>
-    <div class="mini-stat accent-purple"><span class="mini-stat-icon">${icon("refresh")}</span><div><strong>${ex.attempts}</strong><span>${plural(ex.attempts, "попытка", "попытки", "попыток")}</span></div></div>
+    <div class="mini-stat accent-purple"><span class="mini-stat-icon">${icon("layers")}</span><div><strong>${ex.variantsDone} / ${totalVariants}</strong><span>вариантов пройдено</span></div></div>
+    <div class="mini-stat accent-blue"><span class="mini-stat-icon">${icon("refresh")}</span><div><strong>${ex.attempts}</strong><span>${plural(ex.attempts, "попытка", "попытки", "попыток")}</span></div></div>
     <div class="mini-stat accent-orange"><span class="mini-stat-icon">${icon("alert")}</span><div><strong>${ex.errors}</strong><span>${plural(ex.errors, "ошибка", "ошибки", "ошибок")} в экзаменах</span></div></div>
   </section>
+
+  <div class="variants-head">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Выберите билет</span>
+      <h2>${totalVariants} вариантов без повторяющихся заданий</h2>
+    </div>
+    <p>Все 100 терминов глоссария распределены по вариантам ровно по одному разу, у каждого варианта свои грамматические вопросы. Проходить можно в любом порядке.</p>
+  </div>
+  <div class="variant-grid">${EXAM_VARIANTS.map(renderExamVariantCard).join("")}</div>
 
   ${history.length ? `<section class="exam-history card">
     <h2>Последние попытки</h2>
     <div class="history-list">
       ${history.slice(0, 5).map((h) => `<div class="history-row">
         <span class="history-date">${esc(formatDateTime(h.date))}</span>
+        <span class="history-variant">${h.variant ? `Вариант ${h.variant}` : "Без варианта"}</span>
         <span>Пары: <b>${h.pairsCorrect} / 5</b></span>
         <span>Грамматика: <b>${h.mcqCorrect} / 5</b></span>
         <span>Время: ${esc(formatDuration(h.timeSpent || 0))}</span>
@@ -4392,20 +4663,21 @@ function renderExamIntro() {
   <section class="exam-how card">
     <h2>Как устроен экзамен</h2>
     <div class="how-list">
-      <div class="how-item"><span class="num-dot">1</span><div><b>Задание 1: 5 пар.</b> Кликните по термину, затем по определению. Пара помечается номером; клик по связанной карточке разрывает пару, пока экзамен не завершён.</div></div>
-      <div class="how-item"><span class="num-dot">2</span><div><b>Задание 2: 5 вопросов.</b> В каждом вопросе четыре варианта ответа. Кликните по вопросу, чтобы сделать его активным, и выбирайте вариант клавишами 1–4 или мышью. До завершения экзамена ответ можно менять.</div></div>
-      <div class="how-item"><span class="num-dot">3</span><div><b>Без подсказок.</b> Во время экзамена правильность не показывается: результаты и объяснения появятся только после нажатия «Завершить» или когда истечёт таймер.</div></div>
-      <div class="how-item"><span class="num-dot">4</span><div><b>20 баллов.</b> По 2 балла за каждую верную пару и каждый верный вопрос. Неотвеченные задания считаются ошибками.</div></div>
+      <div class="how-item"><span class="num-dot">1</span><div><b>${totalVariants} вариантов без повторов.</b> Каждый из 100 терминов глоссария встречается ровно в одном варианте, грамматические вопросы тоже уникальны и не повторяются в других билетах.</div></div>
+      <div class="how-item"><span class="num-dot">2</span><div><b>Задание 1: 5 пар.</b> Кликните по термину, затем по определению. Пара помечается номером; клик по связанной карточке разрывает пару, пока экзамен не завершён.</div></div>
+      <div class="how-item"><span class="num-dot">3</span><div><b>Задание 2: 5 вопросов.</b> В каждом вопросе четыре варианта ответа. Кликните по вопросу, чтобы сделать его активным, и выбирайте вариант клавишами 1–4 или мышью. До завершения экзамена ответ можно менять.</div></div>
+      <div class="how-item"><span class="num-dot">4</span><div><b>20 баллов и 15 минут.</b> По 2 балла за каждую верную пару и каждый верный вопрос. Неотвеченные задания считаются ошибками, а правильность откроется после завершения.</div></div>
     </div>
   </section>`;
 }
+
 function renderExamRunning() {
   const s = examSession;
   const answered = s.links.size + Object.keys(s.answers).length;
   return `
   <div class="exam-running">
     <div class="exam-bar">
-      <div class="exam-bar-left"><span class="exam-dot"></span><span>Экзамен <span class="exam-long">· 20 баллов</span></span></div>
+      <div class="exam-bar-left"><span class="exam-dot"></span><span>Экзамен${s.variant ? ` · Вариант ${s.variant.id}` : ""} <span class="exam-long">· 20 баллов</span></span></div>
       <div class="exam-bar-right">
         <span class="exam-progress-text" id="exam-answered">Выполнено: ${answered} из 10</span>
         <span class="timer" id="exam-timer" role="timer" aria-label="Оставшееся время">${timerMarkup()}</span>
@@ -4585,26 +4857,18 @@ function selectExamOption(qid, oi) {
   updateExamActiveCardDOM();
   updateExamProgressDOM();
 }
-function startExam() {
+function startExam(variantId = 0) {
   stopExamTimer();
-  const terms = shuffle(GLOSSARY).slice(0, 5).map((t) => ({ ...t }));
-  const pool = [];
-  TOPICS.forEach((t) => (QUESTIONS[t.id] || []).forEach((q) => pool.push({ ...q, topicId: t.id })));
-  const picked = shuffle(pool).slice(0, 5).map((q) => {
-    const correctText = q.options[q.answer];
-    const options = shuffle(q.options);
-    return {
-      id: q.id,
-      prompt: q.prompt,
-      explanation: q.explanation,
-      options,
-      answer: options.indexOf(correctText),
-      topicId: q.topicId
-    };
+  const variant = EXAM_VARIANTS.find((v) => v.id === Number(variantId)) || EXAM_VARIANTS[0];
+  const terms = variant.termIds.map((id) => ({ ...getGlossaryById(id) }));
+  const picked = shuffle(variant.questionIds).map((qid) => {
+    const base = EXAM_QUESTION_BY_ID[qid];
+    return makeQuestionInstance(base, base.topicId);
   });
   examSession = {
     running: true,
     result: null,
+    variant: { id: variant.id, title: variant.title },
     startedAt: Date.now(),
     endsAt: Date.now() + EXAM_SECONDS * 1000,
     pairs: terms,
@@ -4665,10 +4929,10 @@ function finalizeExam(timeUp = false) {
   const score = (pairsCorrect + mcqCorrect) * EXAM_POINTS_PER_TASK;
   const errors = (s.pairs.length - pairsCorrect) + (s.questions.length - mcqCorrect);
   s.running = false;
-  s.result = { score, max: 20, pairsCorrect, mcqCorrect, errors, pairDetails, qDetails, timeSpent: s.timeSpent, timeUp };
+  s.result = { score, max: 20, pairsCorrect, mcqCorrect, errors, pairDetails, qDetails, timeSpent: s.timeSpent, timeUp, variant: s.variant?.id || null };
   examActiveQid = null;
 
-  const summary = { date: Date.now(), score, max: 20, pairsCorrect, mcqCorrect, errors, timeSpent: s.timeSpent };
+  const summary = { date: Date.now(), variant: s.variant?.id || null, score, max: 20, pairsCorrect, mcqCorrect, errors, timeSpent: s.timeSpent };
   state.exams.history.unshift(summary);
   state.exams.history = state.exams.history.slice(0, MAX_EXAM_HISTORY);
   state.exams.errors = (state.exams.errors || 0) + errors;
@@ -4689,13 +4953,12 @@ function renderExamResult() {
   <div class="exam-result">
     <div class="result-hero card">
       <div class="result-hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Экзамен завершён</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Экзамен завершён${s.variant ? ` · Вариант ${s.variant.id}` : ""}</span>
         <h1>${heading}</h1>
         <p>${sub}</p>
         <div class="result-actions">
           <button type="button" class="btn btn-primary btn-lg" data-action="retry-exam">${icon("refresh")} Пройти ещё раз</button>
-          <a class="btn btn-outline btn-lg" href="#/glossary">К глоссарию</a>
-          <a class="btn btn-ghost btn-lg" href="#/grammar">К грамматике</a>
+          <button type="button" class="btn btn-outline btn-lg" data-action="exam-menu">${icon("layers")} Другой вариант</button>
         </div>
       </div>
       <div class="score-ring big ${tier}" style="--score-deg:${pct * 3.6}deg" role="img" aria-label="Результат: ${r.score} из ${r.max} баллов">
@@ -4844,13 +5107,23 @@ function handleAction(action, el) {
       handleResetProgress();
       break;
     case "start-exam":
-      startExam();
+      startExam(Number(el?.dataset?.variant) || 1);
+      break;
+    case "start-random-exam":
+      startExam(pickRandomVariantId());
       break;
     case "exam-submit":
       requestExamSubmit();
       break;
     case "retry-exam":
-      startExam();
+      startExam(examSession?.variant?.id || examSession?.result?.variant || 1);
+      break;
+    case "exam-menu":
+      stopExamTimer();
+      examSession = null;
+      examActiveQid = null;
+      renderView();
+      jumpToTop();
       break;
     case "glossary-next":
       if (route.view === "glossary-play" && glossarySession) {
